@@ -512,3 +512,22 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+.project-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.project-links a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.project-links a:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
