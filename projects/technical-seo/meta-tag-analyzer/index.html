@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Meta Tag Analyzer | SEO Lab</title>
+
+  <meta
+    name="description"
+    content="Analyze HTML title tags, meta descriptions, headings and canonical URLs with this SEO Meta Tag Analyzer."
+  >
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../../../index.html" class="logo">SEO<span>Lab</span></a>
+      <span class="tool-label">TECHNICAL SEO TOOL</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="eyebrow">SEO ANALYSIS TOOL</p>
+      <h1>Meta Tag Analyzer</h1>
+      <p>
+        Analyze your HTML source code and check important
+        on-page SEO elements.
+      </p>
+    </section>
+
+    <section class="analyzer">
+
+      <label for="htmlInput">Paste your HTML source code</label>
+
+      <textarea
+        id="htmlInput"
+        placeholder="Paste your HTML code here..."
+        rows="12"
+      ></textarea>
+
+      <button id="analyzeBtn" type="button">
+        Analyze HTML
+      </button>
+
+    </section>
+
+    <section class="results" id="results">
+
+      <h2>SEO Analysis Results</h2>
+
+      <div class="result-card">
+        <h3>Page Title</h3>
+        <p id="titleResult">Waiting for analysis...</p>
+      </div>
+
+      <div class="result-card">
+        <h3>Meta Description</h3>
+        <p id="descriptionResult">Waiting for analysis...</p>
+      </div>
+
+      <div class="result-card">
+        <h3>H1 Heading</h3>
+        <p id="h1Result">Waiting for analysis...</p>
+      </div>
+
+      <div class="result-card">
+        <h3>H2 Headings</h3>
+        <p id="h2Result">Waiting for analysis...</p>
+      </div>
+
+      <div class="result-card">
+        <h3>Canonical URL</h3>
+        <p id="canonicalResult">Waiting for analysis...</p>
+      </div>
+
+      <div class="result-card">
+        <h3>Robots Meta Tag</h3>
+        <p id="robotsResult">Waiting for analysis...</p>
+      </div>
+
+    </section>
+
+<div class="audit-section">
+  <h2>SEO Issues</h2>
+
+  <div id="auditResults">
+    <p>Run an analysis to see SEO issues.</p>
+  </div>
+</div>
+
+
+  </main>
+
+  <footer class="footer">
+    <p>Built as a practical project in SEO & E-commerce Development Lab.</p>
+  </footer>
+
+</body>
+</html>
+
