@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Schema Markup Generator | SEO Lab</title>
+
+  <meta name="description" content="Generate JSON-LD structured data for websites using this Schema Markup Generator.">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <a href="../../../index.html" class="logo">
+        SEO & E-commerce Lab
+      </a>
+    </header>
+
+    <section class="hero">
+      <h1>Schema Markup Generator</h1>
+      <p>
+        Generate structured data in JSON-LD format
+        for your website.
+      </p>
+    </section>
+
+    <main>
+
+      <section class="generator-section">
+
+        <h2>Schema Type</h2>
+
+        <div class="form-group">
+          <label for="schemaType">Choose Schema Type</label>
+
+          <select id="schemaType">
+            <option value="Organization">Organization</option>
+            <option value="Person">Person</option>
+            <option value="Product">Product</option>
+            <option value="Article">Article</option>
+          </select>
+        </div>
+
+        <!-- Dynamic fields will appear here -->
+        <div id="dynamicFields"></div>
+
+        <button id="generateBtn">
+          Generate Schema
+        </button>
+
+      </section>
+
+      <section class="result-section">
+
+        <h2>Generated JSON-LD</h2>
+
+        <pre id="schemaOutput">Your generated schema will appear here.</pre>
+
+        <button id="copyBtn" disabled>
+          Copy Schema
+        </button>
+
+        <button id="downloadBtn" disabled>
+          Download JSON
+        </button>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>SEO & E-commerce Lab | Schema Markup Generator</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
