@@ -138,7 +138,7 @@ body {
 
 /* PRODUCT INFORMATION */
 .product-category {
-  color: #a17b43;
+  color: #76501f;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 3px;
@@ -204,9 +204,9 @@ body {
 }
 
 .add-to-cart {
-  background: #b18a50;
+  background: #76501f;
   color: #ffffff;
-  border: 1px solid #b18a50;
+  border: 1px solid #76501f;
 }
 
 .buy-now {
@@ -280,7 +280,10 @@ body {
     font-size: 30px;
      margin-bottom: 4px !important;
   }
-
+.product-details span {
+  color: #999999;
+  font-size: 14px;
+}
   .thumbnail {
     width: 85px;
     height: 85px;
