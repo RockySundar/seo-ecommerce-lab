@@ -42,60 +42,114 @@ decreaseButton.addEventListener("click", function () {
     quantityInput.value = Number(quantityInput.value) - 1;
   }
 });
+
 const addToCartButton = document.querySelector(".add-to-cart");
 const cartButton = document.getElementById("cartButton");
 
-let cartCount = 0;
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("aurexCart")) || [];
 
+    const totalQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    cartButton.textContent = `Cart (${totalQuantity})`;
+}
+
+// Display saved cart count when page loads
+updateCartCount();
+
+// Add product to cart
 addToCartButton.addEventListener("click", function () {
 
-  const quantity = Number(quantityInput.value);
+    const quantity = Number(quantityInput.value);
+    const availableStock = Number(addToCartButton.dataset.stock);
 
-  if (quantity < 1 || !Number.isInteger(quantity)) {
-    alert("Please enter a valid quantity.");
-    quantityInput.value = 1;
-    return;
-  }
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        alert("Please enter a valid quantity.");
+        quantityInput.value = 1;
+        return;
+    }
 
-  cartCount = cartCount + quantity;
+    const productName = document.querySelector("h1").textContent;
 
-  cartButton.textContent = `Cart (${cartCount})`;
+    const productPrice = Number(
+        document.querySelector(".product-price").textContent
+            .replace(/[₹,]/g, "")
+    );
 
-  alert("Product added to cart successfully!");
+    const cart = JSON.parse(localStorage.getItem("aurexCart")) || [];
 
+    const existingProduct = cart.find(
+        item => item.name === productName
+    );
+
+    const currentQuantity = existingProduct
+        ? existingProduct.quantity
+        : 0;
+
+    // Check available stock BEFORE updating the cart
+    if (currentQuantity + quantity > availableStock) {
+        alert(
+            "Sorry, only " + availableStock +
+            " units are available. You already have " +
+            currentQuantity + " in your cart."
+        );
+        return;
+    }
+
+    if (existingProduct) {
+        existingProduct.quantity += quantity;
+    } else {
+        cart.push({
+            name: productName,
+            price: productPrice,
+            quantity: quantity
+        });
+    }
+
+    localStorage.setItem("aurexCart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    alert("Product added to cart successfully!");
 });
-
 
 const buyNowButton = document.querySelector(".buy-now");
 
 buyNowButton.addEventListener("click", function () {
 
-  const productName = document.querySelector("h1").textContent;
+    const quantity = Number(quantityInput.value);
+    const availableStock = Number(addToCartButton.dataset.stock);
 
-  const productPrice = Number(
-    document.querySelector(".product-price").textContent
-      .replace(/[₹,]/g, "")
-  );
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        alert("Please enter a valid quantity.");
+        quantityInput.value = 1;
+        return;
+    }
 
-  const quantity = Number(quantityInput.value);
+    const productName = document.querySelector("h1").textContent;
 
-  if (!Number.isInteger(quantity) || quantity < 1) {
-    alert("Please enter a valid quantity.");
-    quantityInput.value = 1;
-    return;
-  }
+    const productPrice = Number(
+        document.querySelector(".product-price").textContent
+            .replace(/[₹,]/g, "")
+    );
 
-  const orderDetails = {
-    name: productName,
-    price: productPrice,
-    quantity: quantity
-  };
+    const order = {
+        name: productName,
+        price: productPrice,
+        quantity: quantity
+    };
 
-  localStorage.setItem(
-    "aurexOrder",
-    JSON.stringify(orderDetails)
-  );
+    if (quantity > availableStock) {
+        alert("Sorry, only " + availableStock + " units are available.");
+        return;
+    }
 
-  window.location.href = "checkout.html";
+    localStorage.setItem("aurexOrder", JSON.stringify(order));
 
+    localStorage.setItem("aurexCheckoutMode", "buy-now");
+
+    window.location.href = "checkout.html";
 });

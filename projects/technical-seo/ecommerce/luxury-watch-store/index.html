@@ -27,19 +27,18 @@
   <!-- JavaScript -->
   <script src="js/script.js" defer></script>
 
+ 
   <!-- Product Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Aurex Chronograph",
-
-"image": [
-  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-front-view.webp",
-  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-back-view.webp",
-  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-side-view.webp"
-]
-,
+    "image": [
+      "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-front-view.webp",
+      "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-back-view.webp",
+      "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-side-view.webp"
+    ],
     "description": "A premium chronograph watch featuring an elegant design.",
     "brand": {
       "@type": "Brand",
@@ -47,41 +46,42 @@
     },
     "offers": {
       "@type": "Offer",
-      "url": "https://seo-ecommerce-lab.vercel.app/projects/ecommerce/luxury-watch-store/",
+      "url": "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/",
       "priceCurrency": "INR",
       "price": "45999",
       "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition"
     }
   }
-
-<!-- BreadcrumbList Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://seo-ecommerce-lab.vercel.app/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Watches",
-      "item": "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Aurex Chronograph"
-    }
-  ]
-}
-
   </script>
+
+  <!-- BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://seo-ecommerce-lab.vercel.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Watches",
+        "item": "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Aurex Chronograph"
+      }
+    ]
+  }
+  </script>
+
 
 </head>
 
@@ -107,9 +107,9 @@
 
     <div class="header-actions">
      <span>Account</span>
-<button class="cart-button" id="cartButton" type="button">
-  Cart (0)
-</button>
+<a href="cart.html" id="cartButton" class="cart-link">
+    Cart (0)
+</a>
 
     </div>
 
@@ -204,13 +204,13 @@
   <button type="button" id="increaseQuantity">+</button>
 </div>
            <div class="purchase-buttons">
-          <button class="add-to-cart" type="button">
+          <button class="add-to-cart" type="button" data-stock="5">
             Add to Cart
           </button>
 
-          <button class="buy-now" type="button">
-            Buy Now
-          </button>
+        <button class="buy-now" type="button">
+    Buy Now
+</button>
         </div>
 
 <h2>Product Description</h2>

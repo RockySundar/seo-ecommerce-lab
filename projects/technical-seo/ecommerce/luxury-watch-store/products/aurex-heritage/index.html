@@ -28,7 +28,7 @@
 
   <!-- Shared CSS -->
   <link rel="stylesheet" href="../../css/style.css">
-
+<script src="product.js" defer></script>
   <!-- Product Schema -->
   <script type="application/ld+json">
   {
@@ -126,7 +126,24 @@
         <h1>Aurex Heritage</h1>
 
         <p class="product-price">₹42,999</p>
+ <div class="product-actions">
+    <button
+        type="button"
+        class="add-to-cart-button"
+        data-name="Aurex Heritage"
+        data-price="42999"
+        data-stock="3">
+        Add to Cart
+    </button>
 
+    <button
+        type="button"
+        class="buy-now-button"
+        data-name="Aurex Heritage"
+        data-price="42999">
+        Buy Now
+    </button>
+</div>
         <p class="product-description">
           Discover the Aurex Heritage, a classic timepiece
           designed with timeless styling and refined craftsmanship.

@@ -1,117 +1,80 @@
 
 // Retrieve saved order information safely
 function getSavedData(key) {
-  try {
-    const data = localStorage.getItem(key);
-    return data ? JSON.parse(data) : null;
-  } catch (error) {
-    return null;
-  }
+    try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : null;
+    } catch (error) {
+        return null;
+    }
 }
 
-const orderData = getSavedData("aurexOrder");
+const completedOrder = getSavedData("aurexCompletedOrder");
 const customerData = getSavedData("aurexCustomer");
 const orderId = localStorage.getItem("aurexOrderId");
 
-const confirmationDetails = document.getElementById(
-  "confirmationDetails"
-);
+const confirmationDetails = document.getElementById("confirmationDetails");
 
 // Helper function to create safe HTML elements
 function addTextElement(parent, tag, text) {
-  const element = document.createElement(tag);
-  element.textContent = String(text);
-  parent.appendChild(element);
+    const element = document.createElement(tag);
+    element.textContent = String(text);
+    parent.appendChild(element);
 }
 
 if (
-  orderData &&
-  customerData &&
-  orderId &&
-  Number.isFinite(Number(orderData.price)) &&
-  Number.isFinite(Number(orderData.quantity))
+    completedOrder &&
+    Array.isArray(completedOrder.items) &&
+    completedOrder.items.length > 0 &&
+    customerData &&
+    orderId &&
+    completedOrder.items.every(item =>
+        item &&
+        typeof item.name === "string" &&
+        Number.isFinite(Number(item.price)) &&
+        Number.isInteger(Number(item.quantity)) &&
+        Number(item.quantity) > 0
+    )
 ) {
-  const price = Number(orderData.price);
-  const quantity = Number(orderData.quantity);
-  const subtotal = price * quantity;
+    confirmationDetails.replaceChildren();
 
-  // Order information
-  addTextElement(
-    confirmationDetails,
-    "h3",
-    `Order ID: ${orderId}`
-  );
+    addTextElement(confirmationDetails, "h3", `Order ID: ${orderId}`);
+    addTextElement(confirmationDetails, "h3", "Order Information");
 
-  addTextElement(confirmationDetails, "h3", "Product Information");
+    completedOrder.items.forEach(function(item) {
+        const price = Number(item.price);
+        const quantity = Number(item.quantity);
+        const subtotal = price * quantity;
 
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Product: ${orderData.name}`
-  );
+        addTextElement(confirmationDetails, "h4", item.name);
+        addTextElement(
+            confirmationDetails,
+            "p",
+            `Price: ₹${price.toLocaleString("en-IN")}`
+        );
+        addTextElement(confirmationDetails, "p", `Quantity: ${quantity}`);
+        addTextElement(
+            confirmationDetails,
+            "p",
+            `Subtotal: ₹${subtotal.toLocaleString("en-IN")}`
+        );
+    });
 
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Price: ₹${price.toLocaleString("en-IN")}`
-  );
+    addTextElement(
+        confirmationDetails,
+        "h3",
+        `Grand Total: ₹${Number(completedOrder.total).toLocaleString("en-IN")}`
+    );
 
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Quantity: ${quantity}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Total: ₹${subtotal.toLocaleString("en-IN")}`
-  );
-
-  // Customer information
-  addTextElement(
-    confirmationDetails,
-    "h3",
-    "Customer Information"
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Name: ${customerData.name}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Email: ${customerData.email}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Phone: ${customerData.phone}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `Address: ${customerData.address}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `City: ${customerData.city}`
-  );
-
-  addTextElement(
-    confirmationDetails,
-    "p",
-    `PIN Code: ${customerData.pincode}`
-  );
+    addTextElement(confirmationDetails, "h3", "Customer Information");
+    addTextElement(confirmationDetails, "p", `Name: ${customerData.name}`);
+    addTextElement(confirmationDetails, "p", `Email: ${customerData.email}`);
+    addTextElement(confirmationDetails, "p", `Phone: ${customerData.phone}`);
+    addTextElement(confirmationDetails, "p", `Address: ${customerData.address}`);
+    addTextElement(confirmationDetails, "p", `City: ${customerData.city}`);
+    addTextElement(confirmationDetails, "p", `PIN Code: ${customerData.pincode}`);
 
 } else {
-  confirmationDetails.textContent =
-    "Order information not found or invalid. Please place an order first.";
+    confirmationDetails.textContent =
+        "Order information not found or invalid. Please place an order first.";
 }

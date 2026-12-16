@@ -745,3 +745,53 @@ body:has(.order-confirmation) .checkout-container {
     grid-template-columns: 1fr;
   }
 }
+.product-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.add-to-cart-button,
+.buy-now-button {
+    padding: 14px 25px;
+    border: 1px solid #76501f;
+    background: #76501f;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.buy-now-button {
+    background: transparent;
+    color: #76501f;
+}
+
+.add-to-cart-button:hover {
+    background: #5c3d17;
+}
+
+.buy-now-button:hover {
+    background: #76501f;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .product-actions {
+        flex-direction: column;
+    }
+}
+.cart-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #76501f;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #76501f;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.cart-link:hover {
+    background: #5c3d17;
+}
