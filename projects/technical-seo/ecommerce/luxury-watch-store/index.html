@@ -33,11 +33,13 @@
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Aurex Chronograph",
-    "image": [
-      "https://seo-ecommerce-lab.vercel.app/projects/ecommerce/luxury-watch-store/images/watch-front-view.webp",
-      "https://seo-ecommerce-lab.vercel.app/projects/ecommerce/luxury-watch-store/images/watch-back-view.webp",
-      "https://seo-ecommerce-lab.vercel.app/projects/ecommerce/luxury-watch-store/images/watch-side-view.webp"
-    ],
+
+"image": [
+  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-front-view.webp",
+  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-back-view.webp",
+  "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/images/watch-side-view.webp"
+]
+,
     "description": "A premium chronograph watch featuring an elegant design.",
     "brand": {
       "@type": "Brand",
@@ -52,6 +54,33 @@
       "itemCondition": "https://schema.org/NewCondition"
     }
   }
+
+<!-- BreadcrumbList Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://seo-ecommerce-lab.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Watches",
+      "item": "https://seo-ecommerce-lab.vercel.app/projects/technical-seo/ecommerce/luxury-watch-store/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Aurex Chronograph"
+    }
+  ]
+}
+
   </script>
 
 </head>
@@ -89,7 +118,28 @@
   <!-- SECTION 3: Product Details -->
   <main>
 
-    <section class="product-container">
+<main>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+
+    <ol>
+      <li>
+        <a href="../../../index.html">Home</a>
+      </li>
+
+      <li>
+        <a href="#product">Watches</a>
+      </li>
+
+      <li aria-current="page">
+        Aurex Chronograph
+      </li>
+    </ol>
+
+  </nav>
+
+  <section class="product-container" id="product">
 
       <!-- Left: Product Gallery -->
       <div class="product-gallery">
@@ -137,8 +187,7 @@
 
         <h1>Aurex Chronograph</h1>
 
-        <p class="product-rating">★★★★★ <span>(24 Reviews)</span></p>
-
+<p class="product-label">Premium Chronograph Collection</p>
         <p class="product-price">₹45,999</p>
         <div class="quantity-selector">
   <label for="quantityInput">Quantity:</label>
@@ -187,92 +236,126 @@
       </div>
 
     </section>
-    <section class="order-summary">
+  
+<!-- Product Specifications Section -->
+<section class="product-specifications">
 
-    </section>
+  <div class="specifications-container">
 
-<section class="customer-form">
+    <h2>Product Specifications</h2>
 
-  <h2>Customer Information</h2>
+    <p class="specifications-intro">
+      Explore the details behind the Aurex Chronograph.
+    </p>
 
-  <form id="customerForm">
+    <div class="specifications-grid">
 
-    <div class="form-group">
-      <label for="customerName">Full Name</label>
-      <input
-        type="text"
-        id="customerName"
-        name="customerName"
-        placeholder="Enter your full name"
-        required
-      >
+      <div class="specification-item">
+        <span>Brand</span>
+        <strong>Aurex</strong>
+      </div>
+
+      <div class="specification-item">
+        <span>Model</span>
+        <strong>Chronograph</strong>
+      </div>
+
+      <div class="specification-item">
+        <span>Movement</span>
+        <strong>Automatic</strong>
+      </div>
+
+      <div class="specification-item">
+        <span>Case Material</span>
+        <strong>Stainless Steel</strong>
+      </div>
+
+      <div class="specification-item">
+        <span>Glass</span>
+        <strong>Sapphire Crystal</strong>
+      </div>
+
+      <div class="specification-item">
+        <span>Warranty</span>
+        <strong>2 Years</strong>
+      </div>
+
     </div>
 
-    <div class="form-group">
-      <label for="customerEmail">Email Address</label>
-      <input
-        type="email"
-        id="customerEmail"
-        name="customerEmail"
-        placeholder="Enter your email"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="customerPhone">Phone Number</label>
-      <input
-        type="tel"
-        id="customerPhone"
-        name="customerPhone"
-        placeholder="Enter your phone number"
-        pattern="[0-9]{10}"
-        maxlength="10"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="customerAddress">Delivery Address</label>
-      <textarea
-        id="customerAddress"
-        name="customerAddress"
-        placeholder="Enter your delivery address"
-        required
-      ></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="customerCity">City</label>
-      <input
-        type="text"
-        id="customerCity"
-        name="customerCity"
-        placeholder="Enter your city"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="customerPincode">PIN Code</label>
-      <input
-        type="text"
-        id="customerPincode"
-        name="customerPincode"
-        placeholder="Enter 6-digit PIN code"
-        pattern="[0-9]{6}"
-        maxlength="6"
-        required
-      >
-    </div>
-
-    <button type="submit" class="place-order-button">
-      Place Order
-    </button>
-
-  </form>
+  </div>
 
 </section>
+
+<!-- Related Products Section -->
+<section class="related-products">
+
+  <div class="related-products-container">
+
+    <h2>You May Also Like</h2>
+
+    <p class="related-intro">
+      Explore more timepieces from the Aurex collection.
+    </p>
+
+    <div class="related-products-grid">
+
+      <article class="related-product-card">
+        <img
+          src="images/watch-front-view.webp"
+          alt="Aurex Classic luxury watch"
+          loading="lazy"
+        >
+
+        <h3>Aurex Classic</h3>
+        <p>Elegant everyday timepiece.</p>
+        <strong>₹39,999</strong>
+
+        <a href="products/aurex-classic/" class="related-product-link">
+  View Product
+</a>
+      </article>
+
+      <article class="related-product-card">
+        <img
+          src="images/watch-back-view.webp"
+          alt="Aurex Heritage watch"
+          loading="lazy"
+        >
+
+        <h3>Aurex Heritage</h3>
+        <p>Classic design with refined details.</p>
+        <strong>₹42,999</strong>
+
+        <a href="products/aurex-heritage/" class="related-product-link">
+  View Product
+</a>
+      </article>
+
+      <article class="related-product-card">
+        <img
+          src="images/watch-side-view.webp"
+          alt="Aurex Elite chronograph watch"
+          loading="lazy"
+        >
+
+        <h3>Aurex Elite</h3>
+        <p>Contemporary chronograph styling.</p>
+        <strong>₹49,999</strong>
+
+        <a href="products/aurex-elite/" class="related-product-link">
+  View Product
+</a>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
 
   </main>
 
