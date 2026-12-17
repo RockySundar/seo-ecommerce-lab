@@ -104,16 +104,16 @@ https://github.com/RockySundar/seo-ecommerce-lab
 Add screenshots of the following pages to this section:
 
 - Homepage / Product listing
-![Luxury Watch Store Preview](images\homepage-product.png)
+![Luxury Watch Store Preview](images/homepage-product.png)
 
 - Product detail page
-![Product list page Preview](images\aurex-products-list.png)
+![Product list page Preview](images/aurex-products-list.png)
 - Shopping cart
-![Shopping cart Preview](images\shopping-cart-aurex.png)
+![Shopping cart Preview](images/shopping-cart-aurex.png)
 - Checkout page
-![Checkout page Preview](images\checkout-aurex.png)
+![Checkout page Preview](images/checkout-aurex.png)
 - Order confirmation page
-![Order confirmation Preview](images\order-confirmed-aurex.png)
+![Order confirmation Preview](images/order-confirmed-aurex.png)
 
 ## 7. Limitations and Future Improvements
 
