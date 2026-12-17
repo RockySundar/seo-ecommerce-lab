@@ -107,7 +107,7 @@ Add screenshots of the following pages to this section:
 #### 6.1. Homepage / Product Listing
 ![Aurex Homepage](images/homepage-product.png)
 
-#### 6.2. Product Detail Page
+#### 6.2. Product List Page
 ![Aurex Product Detail](images/aurex-products-list.png)
 
 #### 6.3. Shopping Cart
