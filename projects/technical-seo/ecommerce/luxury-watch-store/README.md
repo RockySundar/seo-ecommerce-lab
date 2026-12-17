@@ -104,6 +104,8 @@ https://github.com/RockySundar/seo-ecommerce-lab
 Add screenshots of the following pages to this section:
 
 - Homepage / Product listing
+![Luxury Watch Store Preview](.C:\Users\91638\seo-ecommerce-lab\projects\technical-seo\ecommerce\luxury-watch-store\images\homepage-product.png)
+
 - Product detail page
 - Shopping cart
 - Checkout page
