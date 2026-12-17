@@ -828,6 +828,7 @@ body:has(.order-confirmation) .checkout-container {
   display: grid;
   gap: 12px;
   list-style: none;
+  color: #d1d5d9;
 }
 
 .footer-column a {
