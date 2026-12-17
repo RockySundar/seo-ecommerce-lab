@@ -326,6 +326,69 @@ body {
   padding: 30px;
 }
 
+body.cart-page {
+  background-color: #f8f9fa;
+}
+
+body.cart-page .site-header a.logo {
+  color: #a37a3f;
+}
+
+body.cart-page main.checkout-container {
+  background-color: #ffffff;
+  padding: 40px 60px;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  line-height: 1.6;
+  color: #333333;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.cart-page .checkout-container h1,
+body.cart-page .checkout-container h2,
+body.cart-page .checkout-container h3 {
+  color: #000000;
+  margin-bottom: 0.5em;
+}
+
+#cartItems > div {
+  border-bottom: 1px solid #eeeeee;
+  padding: 20px 0;
+}
+
+#cartTotal {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+body.cart-page button#checkoutButton {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #004085;
+  border-radius: 4px;
+  background-color: #0056b3;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.cart-page button#checkoutButton:hover:not(:disabled) {
+  background-color: #004085;
+}
+
+body.cart-page button#checkoutButton:focus-visible {
+  outline: 3px solid #111111;
+  outline-offset: 3px;
+}
+
+body.cart-page button#checkoutButton:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+}
+
 .checkout-container > h1 {
   font-size: 32px;
   margin-bottom: 10px;
@@ -417,6 +480,10 @@ body {
   .checkout-container {
     margin: 25px auto;
     padding: 18px;
+  }
+
+  body.cart-page main.checkout-container {
+    padding: 24px;
   }
 
   .order-summary,

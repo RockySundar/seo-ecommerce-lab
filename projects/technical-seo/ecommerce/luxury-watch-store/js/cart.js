@@ -58,7 +58,7 @@ function displayCart() {
 
         const productCard = document.createElement("div");
 
-        const productName = document.createElement("h3");
+        const productName = document.createElement("h2");
         productName.textContent = item.name;
 
         const price = document.createElement("p");
